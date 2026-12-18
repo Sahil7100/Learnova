@@ -1,0 +1,485 @@
+{
+  "info": {
+    "_postman_id": "b4f59841-dfb2-43f7-921d-b76b20660ba2",
+    "name": "LMS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47599972",
+    "_collection_link": "https://go.postman.co/collection/47599972-b4f59841-dfb2-43f7-921d-b76b20660ba2?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "HealthCheck",
+      "item": [
+        {
+          "name": "HealthCheck",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Olympiad}}/api/v1/healthcheck",
+              "host": [
+                "{{Olympiad}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "healthcheck"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Home",
+      "item": [
+        {
+          "name": "Home",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Olympiad}}",
+              "host": [
+                "{{Olympiad}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Unsecure Routes",
+          "item": [
+            {
+              "name": "Forgot-Password-Request",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"sahil7100@gmail.com\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Olympiad}}/api/v1/auth/forgot-password",
+                  "host": [
+                    "{{Olympiad}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "forgot-password"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Refresh-Token",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"oldPassword\": \"Sahil@123\",\r\n    \"newPassword\": \"Sahil7100@\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Olympiad}}/api/v1/auth/refresh-token",
+                  "host": [
+                    "{{Olympiad}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "refresh-token"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"Sahil7100@gmail.com\",\r\n    \"password\": \"Sahil7100@\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Olympiad}}/api/v1/auth/login",
+                  "host": [
+                    "{{Olympiad}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Register",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"Ayush@gmail.com\",\r\n    \"fullName\": \"Ayush Chaurasia\",\r\n    \"username\": \"AyushCh\",\r\n    \"password\": \"Ayush7100@\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Olympiad}}/api/v1/auth/register",
+                  "host": [
+                    "{{Olympiad}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Verify-Email",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Olympiad}}/api/v1/auth/verify-email/50626d4c732d9ce4b519",
+                  "host": [
+                    "{{Olympiad}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "verify-email",
+                    "50626d4c732d9ce4b519"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Resend-Email-Verification",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"Ayush@gmail.com\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Olympiad}}/api/v1/auth/resend-email-verification",
+                  "host": [
+                    "{{Olympiad}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "resend-email-verification"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Reset-Password-Action",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"newPassword\": \"Ayush7100@\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Olympiad}}/api/v1/auth/reset-password/c7b4c5920cf3afdf78b2",
+                  "host": [
+                    "{{Olympiad}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "reset-password",
+                    "c7b4c5920cf3afdf78b2"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Secure Routes JWT",
+          "item": [
+            {
+              "name": "Get-Current-User",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{Olympiad}}/api/v1/auth/current-user",
+                  "host": [
+                    "{{Olympiad}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "current-user"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Logout",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Olympiad}}/api/v1/auth/logout",
+                  "host": [
+                    "{{Olympiad}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "logout"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Change-Password",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"oldPassword\": \"Sahil@123\",\r\n    \"newPassword\": \"Sahil7100@\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Olympiad}}/api/v1/auth/change-password",
+                  "host": [
+                    "{{Olympiad}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "change-password"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Profile",
+          "item": [
+            {
+              "name": "GetProfile",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{Olympiad}}/api/v1/users/profile",
+                  "host": [
+                    "{{Olympiad}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "profile"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UpdateProfile",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"fullName\": \"ExamplePupil\",\r\n    \"class\": \"B.E - I.T\",\r\n    \"schoolName\": \"K.C College of Engineering\",\r\n    \"phone\": \"90xxx6xx9x\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Olympiad}}/api/v1/users/profile",
+                  "host": [
+                    "{{Olympiad}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "profile"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Material",
+          "item": [
+            {
+              "name": "CreateMaterial",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"title\": \"Process Synchronization | Process Types | Race Condition\",\r\n    \"description\": \"In this video, Varun sir introduces the concept of Processes Synchronization which is the way by which processes that share the same memory space are managed in an operating system. It helps maintain the consistency of data by using variables or hardware so that only one process can make changes to the shared memory at a time.\",\r\n    \"type\": \"VIDEO\",\r\n    \"url\": \"https://www.youtube.com/watch?v=3Eaw1SSIqRg&list=PLgxB3LLUuyxUATLu3rDCjJ9TO2X5yK7RZ\",\r\n    \"subject\": \"Operating System\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Olympiad}}/api/v1/materials",
+                  "host": [
+                    "{{Olympiad}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "materials"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GetMaterial",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"title\": \"Process Synchronization | Process Types | Race Condition\",\r\n    \"description\": \"In this video, Varun sir introduces the concept of Processes Synchronization which is the way by which processes that share the same memory space are managed in an operating system. It helps maintain the consistency of data by using variables or hardware so that only one process can make changes to the shared memory at a time.\",\r\n    \"type\": \"VIDEO\",\r\n    \"url\": \"https://www.youtube.com/watch?v=3Eaw1SSIqRg&list=PLgxB3LLUuyxUATLu3rDCjJ9TO2X5yK7RZ\",\r\n    \"subject\": \"Operating System\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{Olympiad}}/api/v1/materials",
+                  "host": [
+                    "{{Olympiad}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "materials"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "Olympiad",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
