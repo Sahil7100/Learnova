@@ -18,12 +18,15 @@ const buildVerificationUrl = (req, token) => {
     return `${req.protocol}://${req.get("host")}/api/v1/auth/verify-email/${token}`;
 };
 
-const getCookieOptions = (withMaxAge = true) => ({
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "Lax",
-    ...(withMaxAge ? { maxAge: 14 * 24 * 60 * 60 * 1000 } : {}),
-});
+const getCookieOptions = (withMaxAge = true) => {
+    const isProd = process.env.NODE_ENV === "production";
+    return {
+        httpOnly: true,
+        secure: isProd,
+        sameSite: isProd ? "None" : "Lax",
+        ...(withMaxAge ? { maxAge: 14 * 24 * 60 * 60 * 1000 } : {}),
+    };
+};
 
 const generateAccessAndRefreshToken = async (userId, req, deviceId) => {
     try {

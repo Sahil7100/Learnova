@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import { ApiError } from "./utils/api-error.js";
 
 const app = express();
+app.set("trust proxy", 1);
 
 // Basic configuration
 app.use(express.json({ limit: "16kb" }));
