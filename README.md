@@ -1,7 +1,8 @@
 # Learnova
 
 > **A NEW WAY TO LEARN.**
-**Live Demo:** https://learnova-mocha-xi.vercel.app
+
+> **Live Demo:** https://learnova-mocha-xi.vercel.app
 
 A full-stack MERN Learning Management System built with **Node.js, Express 5, MongoDB/Mongoose, React 19, and Tailwind CSS v4**. Students can browse and filter learning materials (videos and study guides), watch embedded lectures, track lesson completion and bookmarks across subjects, and manage their profiles, while admins publish and manage content through a role-protected console.
 
