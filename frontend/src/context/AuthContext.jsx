@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
-import { apiFetch, setAccessToken } from "../lib/api";
+import {
+  apiFetch,
+  clearAuthTokens,
+  getRefreshToken,
+  setAuthTokens,
+} from "../lib/api";
 import { AuthContext } from "./useAuth";
 
 export function AuthProvider({ children }) {
@@ -39,8 +44,7 @@ export function AuthProvider({ children }) {
       method: "POST",
       body: credentials,
     });
-    const token = res?.data?.accessToken || "";
-    setAccessToken(token);
+    setAuthTokens(res?.data?.accessToken || "", res?.data?.refreshToken || "");
     setUser(res?.data?.user || null);
     return res;
   };
@@ -54,11 +58,15 @@ export function AuthProvider({ children }) {
 
   const logout = async () => {
     try {
-      await apiFetch("/api/v1/auth/logout", { method: "POST" });
+      const refreshToken = getRefreshToken();
+      await apiFetch("/api/v1/auth/logout", {
+        method: "POST",
+        body: refreshToken ? { refreshToken } : undefined,
+      });
     } catch {
       // Clear client auth state even if session already expired
     } finally {
-      setAccessToken("");
+      clearAuthTokens();
       setUser(null);
     }
   };

@@ -1,14 +1,51 @@
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+const ACCESS_TOKEN_KEY = "learnova_access_token";
+const REFRESH_TOKEN_KEY = "learnova_refresh_token";
 
-let inMemoryAccessToken = "";
+function readStorage(key) {
+  try {
+    return localStorage.getItem(key) || "";
+  } catch {
+    return "";
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    if (value) {
+      localStorage.setItem(key, value);
+    } else {
+      localStorage.removeItem(key);
+    }
+  } catch {
+    // ignore storage restrictions
+  }
+}
+
+let inMemoryAccessToken = readStorage(ACCESS_TOKEN_KEY);
+let inMemoryRefreshToken = readStorage(REFRESH_TOKEN_KEY);
 let refreshPromise = null;
 
-export function setAccessToken(token) {
-  inMemoryAccessToken = token || "";
+export function setAuthTokens(accessToken, refreshToken) {
+  inMemoryAccessToken = accessToken || "";
+  writeStorage(ACCESS_TOKEN_KEY, inMemoryAccessToken);
+
+  if (refreshToken !== undefined) {
+    inMemoryRefreshToken = refreshToken || "";
+    writeStorage(REFRESH_TOKEN_KEY, inMemoryRefreshToken);
+  }
+}
+
+export function clearAuthTokens() {
+  setAuthTokens("", "");
 }
 
 export function getAccessToken() {
   return inMemoryAccessToken;
+}
+
+export function getRefreshToken() {
+  return inMemoryRefreshToken;
 }
 
 function buildErrorMessage(payload, fallback) {
@@ -25,19 +62,24 @@ async function tryRefreshAccessToken() {
     refreshPromise = fetch(`${API_BASE}/api/v1/auth/refresh-token`, {
       method: "POST",
       credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(
+        inMemoryRefreshToken ? { refreshToken: inMemoryRefreshToken } : {}
+      ),
     })
       .then(async (res) => {
         if (!res.ok) {
-          setAccessToken("");
+          clearAuthTokens();
           return false;
         }
         const json = await res.json();
-        const nextToken = json?.data?.accessToken || "";
-        setAccessToken(nextToken);
-        return Boolean(nextToken);
+        const nextAccess = json?.data?.accessToken || "";
+        const nextRefresh = json?.data?.refreshToken || "";
+        setAuthTokens(nextAccess, nextRefresh || undefined);
+        return Boolean(nextAccess);
       })
       .catch(() => {
-        setAccessToken("");
+        clearAuthTokens();
         return false;
       })
       .finally(() => {

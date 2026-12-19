@@ -19,7 +19,10 @@ const buildVerificationUrl = (req, token) => {
 };
 
 const getCookieOptions = (withMaxAge = true) => {
-    const isProd = process.env.NODE_ENV === "production";
+    const isProd =
+        process.env.NODE_ENV === "production" ||
+        Boolean(process.env.RENDER) ||
+        Boolean(process.env.VERCEL);
     return {
         httpOnly: true,
         secure: isProd,
@@ -213,6 +216,7 @@ const loginUser = asyncHandler( async (req, res) => {
                 {
                     user: loggedInUser,
                     accessToken,
+                    refreshToken,
                 },
                 "User logged in successfully"
             )
@@ -221,7 +225,7 @@ const loginUser = asyncHandler( async (req, res) => {
 
 const logoutUser = asyncHandler(async (req, res) => {
 
-    const token = req.cookies?.refreshToken
+    const token = req.cookies?.refreshToken || req.body?.refreshToken
 
     if (!req.user) {
         throw new ApiError(401, "Unauthorized");
@@ -363,7 +367,7 @@ const resendEmailVerification = asyncHandler(async (req, res) => {
 });
 
 const refreshAccessToken = asyncHandler(async (req, res) => {
-    const incomingRefreshToken = req.cookies?.refreshToken
+    const incomingRefreshToken = req.cookies?.refreshToken || req.body?.refreshToken
 
     if(!incomingRefreshToken){
         throw new ApiError(401, "Unauthorized access.")
